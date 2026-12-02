@@ -180,10 +180,8 @@ final Map<String, _Call> _calls = {
   },
   'updateDocuments': (c, q, b) =>
       c.collection('collectionName').documents.updateByFilter(b, q),
-  'deleteDocuments': (c, q, b) => c
-      .collection('collectionName')
-      .documents
-      .delete(q.map((key, value) => MapEntry(key, '$value'))),
+  'deleteDocuments': (c, q, b) =>
+      c.collection('collectionName').documents.delete(q),
   'searchCollection': (c, q, b) =>
       c.collection('collectionName').documents.search(q),
   'exportDocuments': (c, q, b) =>
@@ -203,8 +201,7 @@ final Map<String, _Call> _calls = {
       .collection('collectionName')
       .document('documentId')
       .delete(ignoreNotFound: q['ignore_not_found'] as bool),
-  'multiSearch': (c, q, b) => c.multiSearch
-      .perform(b, queryParams: q.map((key, value) => MapEntry(key, '$value'))),
+  'multiSearch': (c, q, b) => c.multiSearch.perform(b, queryParams: q),
 
   // Synonym sets
   'retrieveSynonymSets': (c, q, b) => c.synonymSets.retrieve(),
