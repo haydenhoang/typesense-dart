@@ -267,6 +267,9 @@ final Map<String, _Call> _calls = {
   'takeSnapshot': (c, q, b) =>
       c.operations.createSnapshot(q['snapshot_path'] as String),
   'vote': (c, q, b) => c.operations.initLeaderElection(),
+  'getSchemaChanges': (c, q, b) => c.operations.getSchemaChanges(),
+  'clearCache': (c, q, b) => c.operations.clearCache(),
+  'compactDb': (c, q, b) => c.operations.compactDb(),
   'toggleSlowRequestLog': (c, q, b) => c.operations.toggleSlowRequestLog(
       Duration(milliseconds: b['log-slow-requests-time-ms'] as int)),
 
@@ -434,6 +437,7 @@ final Map<String, void Function(Map<String, dynamic>)> _reads = {
   'StopwordSchema/StopwordsSetRetrieveSchema': StopwordSchema.fromJson,
   'StopwordsRetrieveSchema/StopwordsSetsRetrieveAllSchema':
       StopwordsRetrieveSchema.fromJson,
+  'SchemaChangeStatus/SchemaChangeStatus': SchemaChangeStatus.fromJson,
   'StemmingDictionarySchema/StemmingDictionary':
       StemmingDictionarySchema.fromJson,
 };

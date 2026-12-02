@@ -13,11 +13,6 @@
 #   model_extras  keys a request model sends that the spec does not list
 #   model_reads   spec keys a response model never reads
 
-operations:
-  getSchemaChanges:
-  clearCache:
-  compactDb:
-
 query_params:
   createCollection: [copy_documents, src_name]
   # create(), upsert() and update() each force their own action, so there is
