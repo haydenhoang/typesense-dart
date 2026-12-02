@@ -15,9 +15,6 @@
 
 query_params:
   createCollection: [copy_documents, src_name]
-  # create(), upsert() and update() each force their own action, so there is
-  # no way to send action=emplace.
-  indexDocument: [action]
 
 model_writes:
   # `drop` is sent by UpdateField, which is what collection updates use.
