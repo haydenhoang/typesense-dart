@@ -30,9 +30,7 @@ query_params:
 
 model_writes:
   # `drop` is sent by UpdateField, which is what collection updates use.
-  Field/Field:
-    [async_reference, cascade_delete, drop, embed, hnsw_params, vec_dist]
-  Schema/CollectionSchema: [voice_query_model]
+  Field/Field: [drop]
   CurationSetUpsertSchema/CurationSetCreateSchema: [description]
   NLSearchModelCreateSchema/NLSearchModelCreateSchema: [service_account, url]
   # `id` travels in the path on update.
@@ -49,9 +47,7 @@ model_extras:
 
 model_reads:
   # `drop` only appears in update requests, never in a response.
-  Field/Field:
-    [async_reference, cascade_delete, drop, embed, hnsw_params, vec_dist]
-  Schema/CollectionResponse: [voice_query_model]
+  Field/Field: [drop]
   SynonymSetRetrieveSchema/SynonymSetSchema: [name]
   SynonymSetCreateSchema/SynonymSetSchema: [name]
   CurationSetSchema/CurationSetSchema: [description]
