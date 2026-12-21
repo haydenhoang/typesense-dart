@@ -228,6 +228,7 @@ const Map<Op, String> responseBodies = {
 // caller would fill them in.
 CurationSetUpsertSchema _curationSetUpsert(Map<String, dynamic> json) =>
     CurationSetUpsertSchema(
+      description: json['description'] as String?,
       items: [
         for (final item in json['items'] as List)
           CurationObjectSchema.fromJson(item as Map<String, dynamic>),

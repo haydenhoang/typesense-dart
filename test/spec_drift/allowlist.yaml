@@ -29,7 +29,6 @@ request_missing:
   # `drop` is sent on update, where it belongs.
   createCollection:
     - fields[].drop
-  upsertCurationSet: [description]
   # `id` travels in the path on update.
   updateNLSearchModel: [id]
   # The model sends the event type as `type`. The server infers it from the
@@ -46,8 +45,6 @@ model_reads:
   Field/Field: [drop]
   SynonymSetRetrieveSchema/SynonymSetSchema: [name]
   SynonymSetCreateSchema/SynonymSetSchema: [name]
-  CurationSetSchema/CurationSetSchema: [description]
-  CurationSetsListEntrySchema/CurationSetSchema: [description]
 
 unread_responses:
   # Creating several rules returns, for each one, the rule or {"error": ...}.
