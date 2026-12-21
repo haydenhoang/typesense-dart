@@ -12,7 +12,7 @@
 * `documents.delete()` and `multiSearch.perform()` now accept `Map<String, dynamic>` query params.
 * Fixed `UpdateField` equality, which ignored most properties, and `Field` hashing, which put equal fields with `tokenSeparators` or `symbolsToIndex` into a set twice.
 * Fixed web builds: the client no longer imports `dart:io`. The runtime deprecation warning that `Synonym` and `Synonyms` wrote to stderr is removed; the `@Deprecated` annotations replace it.
-* `collection().delete()`, `collections.retrieve()`, `collections.create()` and `documents.exportJSONL()` have new optional parameters. Code that implements `Collection`, `Collections` or `Documents`, such as a hand-written test fake, must add them. Regenerate mockito mocks with `dart run build_runner build`.
+* If you implement `Collection`, `Collections`, `Document`, `Documents`, `Operations` or `MultiSearch`, update your method signatures and add the new methods listed above. Regenerate Mockito mocks with `dart run build_runner build`.
 * Deprecated `Collection.overrides`, `override()`, `synonyms` and `synonym()`. Typesense Server v30 removed these endpoints. Use `Client.curationSets` and `Client.synonymSets`.
 
 # 0.6.0
