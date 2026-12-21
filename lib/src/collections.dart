@@ -26,7 +26,8 @@ class Collections {
     int? limit,
     int? offset,
   }) async {
-    if (excludeFields?.contains('name') ?? false) {
+    final excluded = excludeFields?.expand((entry) => entry.split(','));
+    if (excluded?.any((field) => field.trim() == 'name') ?? false) {
       throw ArgumentError.value(excludeFields, 'excludeFields',
           'cannot contain "name": every Schema needs its name');
     }

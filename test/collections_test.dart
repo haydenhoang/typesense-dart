@@ -22,10 +22,17 @@ void main() {
       expect(Collections.resourcepath, equals('/collections'));
     });
     test('retrieve() rejects excluding name before sending', () async {
-      await expectLater(
-        collections.retrieve(excludeFields: ['fields', 'name']),
-        throwsA(isA<ArgumentError>()),
-      );
+      for (final fields in [
+        ['fields', 'name'],
+        ['fields,name'],
+        ['metadata', 'fields, name ,num_documents'],
+      ]) {
+        await expectLater(
+          collections.retrieve(excludeFields: fields),
+          throwsArgumentError,
+          reason: 'excludeFields: $fields',
+        );
+      }
       verifyZeroInteractions(mockCollectionsApiCall);
     });
     test('retrieve() sends exclude_fields, limit and offset', () async {
