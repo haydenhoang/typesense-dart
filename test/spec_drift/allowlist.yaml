@@ -43,8 +43,6 @@ request_extras:
 model_reads:
   # `drop` only appears in update requests, never in a response.
   Field/Field: [drop]
-  SynonymSetRetrieveSchema/SynonymSetSchema: [name]
-  SynonymSetCreateSchema/SynonymSetSchema: [name]
 
 unread_responses:
   # Creating several rules returns, for each one, the rule or {"error": ...}.

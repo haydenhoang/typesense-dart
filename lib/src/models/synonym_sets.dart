@@ -49,7 +49,10 @@ class SynonymItemDeleteSchema {
 class SynonymSetCreateSchema {
   final List<SynonymItemSchema> items;
 
-  SynonymSetCreateSchema({required this.items});
+  // The server returns the name, but upserts take it in the URL.
+  final String? _name;
+
+  SynonymSetCreateSchema({required this.items, String? name}) : _name = name;
 
   Map<String, dynamic> toJson() => {
         'items': items.map((item) => item.toJson()).toList(),
@@ -57,11 +60,17 @@ class SynonymSetCreateSchema {
 
   factory SynonymSetCreateSchema.fromJson(Map<String, dynamic> json) =>
       SynonymSetCreateSchema(
+        name: json['name'] as String?,
         items: (json['items'] as List? ?? [])
             .map((item) => SynonymItemSchema.fromJson(
                 Map<String, dynamic>.from(item as Map)))
             .toList(),
       );
+}
+
+// Keep the response name off the interface implemented by existing mocks.
+extension SynonymSetResponseName on SynonymSetCreateSchema {
+  String? get name => _name;
 }
 
 class SynonymSetSchema extends SynonymSetCreateSchema {
@@ -70,7 +79,7 @@ class SynonymSetSchema extends SynonymSetCreateSchema {
   SynonymSetSchema({
     required this.name,
     required super.items,
-  });
+  }) : super(name: name);
 
   factory SynonymSetSchema.fromJson(Map<String, dynamic> json) =>
       SynonymSetSchema(
@@ -83,10 +92,11 @@ class SynonymSetSchema extends SynonymSetCreateSchema {
 }
 
 class SynonymSetRetrieveSchema extends SynonymSetCreateSchema {
-  SynonymSetRetrieveSchema({required super.items});
+  SynonymSetRetrieveSchema({required super.items, super.name});
 
   factory SynonymSetRetrieveSchema.fromJson(Map<String, dynamic> json) =>
       SynonymSetRetrieveSchema(
+        name: json['name'] as String?,
         items: (json['items'] as List? ?? [])
             .map((item) => SynonymItemSchema.fromJson(
                 Map<String, dynamic>.from(item as Map)))

@@ -1,6 +1,6 @@
 # 0.6.1
 
-* Added optional curation set descriptions.
+* Added optional curation set descriptions and exposed synonym set names on upsert and retrieval.
 * Added `embed`, `vecDist`, `hnswParams`, `asyncReference` and `cascadeDelete` to `Field`, and `voiceQueryModel` to `Schema`. These keys are no longer dropped when a schema is read.
 * Added `url` and `serviceAccount` to natural language search models.
 * `Schema.toString()` and `UpdateSchema.toString()` replace credentials, such as embedding API keys and service account private keys, with `***`. `toMap()` still sends them.
