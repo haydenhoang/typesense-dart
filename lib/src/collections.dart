@@ -44,10 +44,29 @@ class Collections {
   }
 
   /// Creates a new collection with the [schema].
-  Future<Schema> create(Schema schema) async {
+  ///
+  /// To clone an existing collection, pass its name as [srcName] and use
+  /// `Schema('new_name', {})` for the destination. Only the destination name
+  /// is sent. Typesense copies fields and settings, excluding metadata.
+  /// Set [copyDocuments] to true to copy the documents too.
+  Future<Schema> create(
+    Schema schema, {
+    String? srcName,
+    bool copyDocuments = false,
+  }) async {
+    if (copyDocuments && srcName == null) {
+      throw ArgumentError('copyDocuments requires srcName');
+    }
     return Schema.fromMap(await _apicall.post(
       resourcepath,
-      bodyParameters: schema.toMap(),
+      queryParams: srcName == null
+          ? null
+          : {
+              'src_name': srcName,
+              // Typesense checks presence only, so even false would copy.
+              if (copyDocuments) 'copy_documents': true,
+            },
+      bodyParameters: srcName == null ? schema.toMap() : {'name': schema.name},
     ));
   }
 }

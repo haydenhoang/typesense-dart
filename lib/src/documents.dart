@@ -121,12 +121,18 @@ class Documents {
 
   /// Returns the documents belonging to a collection in JSONL format.
   ///
-  /// If [queryParams] is specified, only documents matching the criteria would
-  /// be returned.
-  Future<String> exportJSONL({Map<String, dynamic>? queryParams}) async {
+  /// Use [queryParams] to filter documents or select fields. [batchSize]
+  /// sets the number of documents per server response chunk (default 100)
+  /// and takes precedence over `batch_size` in [queryParams].
+  Future<String> exportJSONL({
+    Map<String, dynamic>? queryParams,
+    int? batchSize,
+  }) async {
     return await _documentApiCall.get(
       '$_endPoint/export',
-      queryParams: queryParams,
+      queryParams: batchSize == null
+          ? queryParams
+          : {...?queryParams, 'batch_size': batchSize},
     );
   }
 

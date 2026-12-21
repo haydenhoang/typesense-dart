@@ -142,6 +142,18 @@ void main() {
       )).thenAnswer((realInvocation) => Future.value(result));
       expect(await documents.importJSONL(documentJsonl), equals(result));
     });
+    test('exportJSONL() overrides batch_size without changing filters',
+        () async {
+      const params = {'filter_by': 'num_employees:>100', 'batch_size': 10};
+      when(mockDocumentsApiCall.get(
+        '/collections/companies/documents/export',
+        queryParams: {'filter_by': 'num_employees:>100', 'batch_size': 50},
+      )).thenAnswer((_) async => '{}');
+
+      expect(await documents.exportJSONL(queryParams: params, batchSize: 50),
+          '{}');
+    });
+
     test("exportJsonlDocuments() calls DocumentsApiCall.get()", () async {
       final documentJsonl = '''
 {"id": "124", "company_name": "Stark Industries", "num_employees": 5215, "country": "US"}

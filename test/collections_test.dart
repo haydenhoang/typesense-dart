@@ -95,6 +95,34 @@ void main() {
       expect(schemas[1].defaultSortingField,
           equals(Field('from_year', type: Type.int32)));
     });
+    for (final copy in [false, true]) {
+      test('create() clones with copyDocuments set to $copy', () async {
+        when(mockApiCall.post(
+          '/collections',
+          queryParams: {
+            'src_name': 'companies',
+            if (copy) 'copy_documents': true,
+          },
+          bodyParameters: {'name': 'clone'},
+        )).thenAnswer((_) async => {'name': 'clone'});
+
+        final result = await collections.create(
+          Schema('clone', {}),
+          srcName: 'companies',
+          copyDocuments: copy,
+        );
+        expect(result.name, 'clone');
+      });
+    }
+
+    test('create() rejects copying documents without a source', () async {
+      await expectLater(
+        collections.create(Schema('clone', {}), copyDocuments: true),
+        throwsArgumentError,
+      );
+      verifyZeroInteractions(mockApiCall);
+    });
+
     test('create() calls ApiCall.post()', () async {
       when(mockApiCall.post(
         '/collections',

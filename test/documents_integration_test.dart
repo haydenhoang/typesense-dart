@@ -126,6 +126,25 @@ void main() {
     await expectLater(document.delete(), throwsA(isA<ObjectNotFound>()));
   });
 
+  for (final copy in [false, true]) {
+    test('clone with copyDocuments=$copy and export in batches', () async {
+      final name = '${collectionName}_clone';
+      final clone = await client.collections.create(
+        Schema(name, {}),
+        srcName: collectionName,
+        copyDocuments: copy,
+      );
+      addTearDown(() async {
+        await client.collection(name).delete();
+      });
+      expect(clone.fields.map((field) => field.name), contains('company_name'));
+      final data =
+          await client.collection(name).documents.exportJSONL(batchSize: 1);
+      expect(const LineSplitter().convert(data).map(jsonDecode),
+          unorderedEquals(copy ? companies : []));
+    });
+  }
+
   test('collections.retrieve() pages and excludes fields', () async {
     final page = await client.collections.retrieve(
       excludeFields: ['fields'],

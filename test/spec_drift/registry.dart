@@ -30,7 +30,11 @@ final Map<Op, Call> calls = {
         limit: q['limit'] as int,
         offset: q['offset'] as int,
       ),
-  Op.createCollection: (c, q, b) => c.collections.create(Schema.fromMap(b)),
+  Op.createCollection: (c, q, b) => c.collections.create(
+        Schema.fromMap(b),
+        srcName: q['src_name'] as String,
+        copyDocuments: q['copy_documents'] as bool,
+      ),
   Op.getCollection: (c, q, b) => c.collection('collectionName').retrieve(),
   Op.updateCollection: (c, q, b) =>
       c.collection('collectionName').update(UpdateSchema.fromMap(b)),
@@ -56,7 +60,10 @@ final Map<Op, Call> calls = {
   Op.searchCollection: (c, q, b) =>
       c.collection('collectionName').documents.search(q),
   Op.exportDocuments: (c, q, b) =>
-      c.collection('collectionName').documents.exportJSONL(queryParams: q),
+      c.collection('collectionName').documents.exportJSONL(
+            batchSize: q.remove('batch_size') as int,
+            queryParams: q,
+          ),
   Op.importDocuments: (c, q, b) =>
       c.collection('collectionName').documents.importJSONL('{}', options: q),
   Op.getDocument: (c, q, b) =>
@@ -201,6 +208,12 @@ final Map<Op, Call> calls = {
   Op.updateNLSearchModel: (c, q, b) =>
       c.nlSearchModel('modelId').update(NLSearchModelUpdateSchema.fromJson(b)),
   Op.deleteNLSearchModel: (c, q, b) => c.nlSearchModel('modelId').delete(),
+};
+
+/// Calls where the full query sample prevents sending the full request body.
+final Map<Op, Call> bodyCalls = {
+  // Cloning only sends the destination name. Check ordinary creation too.
+  Op.createCollection: (c, q, b) => c.collections.create(Schema.fromMap(b)),
 };
 
 /// Response bodies for operations whose spec response is not JSON, or whose
