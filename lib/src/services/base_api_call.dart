@@ -105,6 +105,21 @@ abstract class BaseApiCall<R> {
   /// [responseBody] decoder specific to the sub-class.
   R decode(String responseBody);
 
+  /// Use the same wire values for cache keys and requests. Lazy iterables
+  /// can truncate their string representation, so join them in full.
+  static Map<String, String?> normalizeQueryParams(
+      Map<String, dynamic>? params) {
+    if (params == null) return const {};
+    if (params is Map<String, String?>) return params;
+    return params.map((key, value) => MapEntry(
+        key,
+        switch (value) {
+          Iterable() => value.join(','),
+          num() || bool() => '$value',
+          _ => value as String?,
+        }));
+  }
+
   /// Constructs the final [Uri] by combining the [Node.uri] with [endpoint] and
   /// [queryParams].
   ///
@@ -124,13 +139,7 @@ abstract class BaseApiCall<R> {
         path: '${node.path}$endpoint',
         queryParameters: {
           ..._defaultQueryParameters,
-          ...?queryParams?.map((key, value) => MapEntry(
-              key,
-              switch (value) {
-                Iterable() => value.join(','),
-                num() || bool() => '$value',
-                _ => value,
-              })),
+          ...normalizeQueryParams(queryParams),
         },
       );
 
