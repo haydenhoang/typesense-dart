@@ -117,8 +117,8 @@ class Field {
     this.stem = false,
     this.store = true,
     this.rangeIndex = false,
-    this.tokenSeparators,
-    this.symbolsToIndex,
+    List<String>? tokenSeparators,
+    List<String>? symbolsToIndex,
     this.stemDictionary,
     this.truncateLen,
     this.asyncReference,
@@ -126,7 +126,10 @@ class Field {
     this.embed,
     this.vecDist,
     this.hnswParams,
-  }) {
+  })  : tokenSeparators =
+            tokenSeparators == null ? null : List.unmodifiable(tokenSeparators),
+        symbolsToIndex =
+            symbolsToIndex == null ? null : List.unmodifiable(symbolsToIndex) {
     if (name.isEmpty) {
       throw ArgumentError('Ensure Field.name is not empty');
     }
@@ -316,7 +319,8 @@ final class FieldEmbed {
 
   final EmbedModelConfig modelConfig;
 
-  FieldEmbed({required this.from, required this.modelConfig});
+  FieldEmbed({required List<String> from, required this.modelConfig})
+      : from = List.unmodifiable(from);
 
   factory FieldEmbed.fromJson(Map<String, dynamic> json) => FieldEmbed(
         from: (json['from'] as List).cast<String>(),

@@ -31,6 +31,31 @@ void main() {
       });
     });
 
+    test('list mutations cannot change a field in a schema set', () {
+      final separators = ['-'];
+      final symbols = ['+'];
+      final sources = ['title'];
+      final field = Field('embedding',
+          tokenSeparators: separators,
+          symbolsToIndex: symbols,
+          embed: FieldEmbed(
+              from: sources,
+              modelConfig: EmbedModelConfig(modelName: 'model')));
+      final schema = Schema('docs', {field});
+      separators.clear();
+      symbols.clear();
+      sources.clear();
+
+      expect(field.tokenSeparators, ['-']);
+      expect(field.symbolsToIndex, ['+']);
+      expect(field.embed!.from, ['title']);
+      expect(field.tokenSeparators!.clear, throwsUnsupportedError);
+      expect(field.symbolsToIndex!.clear, throwsUnsupportedError);
+      expect(field.embed!.from.clear, throwsUnsupportedError);
+      expect(schema.fields.contains(field), isTrue);
+      expect(schema.fields.add(field), isFalse);
+    });
+
     test('has a name field', () {
       expect(f1.name, equals('country'));
       expect(f2.name, equals('country'));
