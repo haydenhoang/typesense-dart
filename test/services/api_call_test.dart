@@ -228,11 +228,13 @@ void main() {
             queryParams: {
               'query_by': ['title', 'description'],
               'query_by_weights': [2, 1],
+              'filter_by': ['price:>10', 'price:<20'],
             },
           ).queryParameters,
           equals({
             'query_by': 'title,description',
             'query_by_weights': '2,1',
+            'filter_by': 'price:>10&&price:<20',
           }));
     });
   });

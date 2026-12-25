@@ -71,6 +71,19 @@ void main() {
     expect(results['hits'], hasLength(2));
   });
 
+  test('search and updateByFilter require every filter_by clause', () async {
+    final documents = client.collection(collectionName).documents;
+    final filters = ['num_employees:>1000', 'num_employees:<2000'];
+
+    final results = await documents.search({'q': '*', 'filter_by': filters});
+    expect(results['found'], 1);
+    expect(results['hits'][0]['document']['id'], '2');
+
+    final updated = await documents
+        .updateByFilter({'company_name': 'Updated'}, {'filter_by': filters});
+    expect(updated['num_updated'], 1);
+  });
+
   test('updateByFilter() updates the matching documents', () async {
     final documents = client.collection(collectionName).documents;
 

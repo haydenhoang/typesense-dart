@@ -114,7 +114,7 @@ abstract class BaseApiCall<R> {
     return params.map((key, value) => MapEntry(
         key,
         switch (value) {
-          Iterable() => value.join(','),
+          Iterable() => value.join(key == 'filter_by' ? '&&' : ','),
           num() || bool() => '$value',
           _ => value as String?,
         }));
@@ -123,10 +123,9 @@ abstract class BaseApiCall<R> {
   /// Constructs the final [Uri] by combining the [Node.uri] with [endpoint] and
   /// [queryParams].
   ///
-  /// Number and bool values in [queryParams] are sent as strings, and lists
-  /// as one comma-separated value, for example `query_by=title,description`.
-  /// Typesense reads only one value per param, so a list must not become
-  /// repeated keys.
+  /// Numbers and booleans are sent as strings. Typesense combines repeated
+  /// `filter_by` clauses with `&&`, so we join them the same way. Other lists
+  /// use commas, for example `query_by=title,description`.
   Uri getRequestUri(
     Node node,
     String endpoint, {
