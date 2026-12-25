@@ -50,9 +50,9 @@ class SynonymSetCreateSchema {
   final List<SynonymItemSchema> items;
 
   // The server returns the name, but upserts take it in the URL.
-  final String? _name;
+  final String? name;
 
-  SynonymSetCreateSchema({required this.items, String? name}) : _name = name;
+  SynonymSetCreateSchema({required this.items, this.name});
 
   Map<String, dynamic> toJson() => {
         'items': items.map((item) => item.toJson()).toList(),
@@ -68,18 +68,14 @@ class SynonymSetCreateSchema {
       );
 }
 
-// Keep the response name off the interface implemented by existing mocks.
-extension SynonymSetResponseName on SynonymSetCreateSchema {
-  String? get name => _name;
-}
-
 class SynonymSetSchema extends SynonymSetCreateSchema {
-  final String name;
-
   SynonymSetSchema({
-    required this.name,
+    required String super.name,
     required super.items,
-  }) : super(name: name);
+  });
+
+  @override
+  String get name => super.name!;
 
   factory SynonymSetSchema.fromJson(Map<String, dynamic> json) =>
       SynonymSetSchema(

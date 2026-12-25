@@ -211,32 +211,26 @@ class CurationObjectSchema {
 
 class CurationSetUpsertSchema {
   final List<CurationObjectSchema> items;
-  final String? _description;
+  final String? description;
 
-  CurationSetUpsertSchema({required this.items, String? description})
-      : _description = description;
+  CurationSetUpsertSchema({required this.items, this.description});
 
   Map<String, dynamic> toJson() => {
-        if (_description != null) 'description': _description,
+        if (description != null) 'description': description,
         'items': items.map((e) => e.toJson()).toList(),
       };
-}
-
-// Extension getters keep existing implementations of the set models valid.
-extension CurationSetUpsertDescription on CurationSetUpsertSchema {
-  String? get description => _description;
 }
 
 class CurationSetSchema {
   final String? name;
   final List<CurationObjectSchema> items;
-  final String? _description;
+  final String? description;
 
   CurationSetSchema({
     this.name,
     required this.items,
-    String? description,
-  }) : _description = description;
+    this.description,
+  });
 
   factory CurationSetSchema.fromJson(Map<String, dynamic> json) =>
       CurationSetSchema(
@@ -249,20 +243,16 @@ class CurationSetSchema {
       );
 }
 
-extension CurationSetDescription on CurationSetSchema {
-  String? get description => _description;
-}
-
 class CurationSetsListEntrySchema {
   final String name;
   final List<CurationObjectSchema> items;
-  final String? _description;
+  final String? description;
 
   CurationSetsListEntrySchema({
     required this.name,
     required this.items,
-    String? description,
-  }) : _description = description;
+    this.description,
+  });
 
   factory CurationSetsListEntrySchema.fromJson(Map<String, dynamic> json) =>
       CurationSetsListEntrySchema(
@@ -273,10 +263,6 @@ class CurationSetsListEntrySchema {
                 Map<String, dynamic>.from(item as Map)))
             .toList(),
       );
-}
-
-extension CurationSetListEntryDescription on CurationSetsListEntrySchema {
-  String? get description => _description;
 }
 
 class CurationSetDeleteResponseSchema {

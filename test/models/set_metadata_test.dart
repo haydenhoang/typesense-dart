@@ -1,7 +1,24 @@
 import 'package:test/test.dart';
 import 'package:typesense/typesense.dart';
 
+class _CurationSet implements CurationSetSchema {
+  @override
+  final String name = 'offers';
+  @override
+  final String description = 'Sale';
+  @override
+  final List<CurationObjectSchema> items = [];
+}
+
 void main() {
+  test('reads metadata through the public set interfaces', () {
+    final CurationSetSchema curation = _CurationSet();
+    final SynonymSetCreateSchema synonym =
+        SynonymSetSchema(name: 'shoes', items: []);
+    expect(curation.description, 'Sale');
+    expect(synonym.name, 'shoes');
+  });
+
   test('curation upserts only send a description when supplied', () {
     final request = CurationSetUpsertSchema(items: [], description: 'Sale');
     expect(request.description, 'Sale');
